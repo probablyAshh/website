@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>3D prints | Ash's junk drawer</title>
+<meta name="description" content="Ask for a 3D print in Suffolk or Norfolk.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8432e'/%3E%3Crect x='8' y='13' width='16' height='6' rx='3' fill='%23ffd9df'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a href="index.html">probablyAshh</a><div><a href="youtube.html">YouTube</a><a href="memes.html">Memes</a><a href="watercolour.html">Watercolour</a><a href="prints.html" aria-current="page">3D prints</a></div></nav>
+  <h1>Want something 3D printed?</h1>
+  <p>If you're in Suffolk or Norfolk, tell me what you need and I'll email you back.</p>
+</header>
+<main>
+  <form id="ask">
+    <label>What would you like printed? <textarea id="what" rows="4" required></textarea></label>
+    <label>Link to the model, if you have one <input id="model" type="url" placeholder="https://"></label>
+    <div class="pair">
+      <label>Your name <input id="name" autocomplete="name" required></label>
+      <label>Your town or village <input id="town" autocomplete="address-level2" required></label>
+      <label>Rough size <input id="size" placeholder="Such as 10 cm tall"></label>
+      <label>How many? <input id="count" type="number" min="1" value="1"></label>
+      <label>Colour <input id="colour"></label>
+      <label>Needed by <input id="by" type="date"></label>
+    </div>
+    <div><button class="btn">Write the email</button></div>
+    <p class="note" id="after" role="status">This opens your email app with the details filled in. Nothing is sent until you press send there.</p>
+    <p class="note">No email app? Write to <a href="mailto:info@probablyashh.co.uk">info@probablyashh.co.uk</a> instead.</p>
+  </form>
+</main>
+<footer><div><p>Made by Ash, probably.</p><a href="mailto:info@probablyashh.co.uk">info@probablyashh.co.uk</a></div></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  $("ask").addEventListener("submit", e => {
+    e.preventDefault();
+    const lines = [["What", "what"], ["Model", "model"], ["Name", "name"], ["Town", "town"], ["Size", "size"], ["How many", "count"], ["Colour", "colour"], ["Needed by", "by"]]
+      .filter(([, id]) => $(id).value.trim()).map(([label, id]) => label + ": " + $(id).value.trim());
+    location.href = "mailto:info@probablyashh.co.uk?subject=" + encodeURIComponent("3D print request from " + $("name").value.trim()) + "&body=" + encodeURIComponent(lines.join("\r\n"));
+    $("after").textContent = "Check your email app and press send there. If nothing opened, use the address below.";
+  });
+}
+</script>
+</body>
+</html>

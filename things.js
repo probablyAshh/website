@@ -8,6 +8,13 @@
 //   },
 const THINGS = [
   {
+    title: "3D prints",
+    kind: "Ask",
+    text: "Need something printed in Suffolk or Norfolk? Tell me about it.",
+    link: "prints.html",
+    label: "Ask for a print"
+  },
+  {
     title: "AshhMoto",
     kind: "Watch",
     text: "My motorbike channel on YouTube.",

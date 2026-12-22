@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Ash's junk drawer</title>
+<meta name="claude:search" content="A personal website styled as an open junk drawer, with an illustrated drawer of odds and ends at the top and space for a filterable list of things below, empty for now. Bright tomato red, pale pink and blue.">
+<meta name="description" content="Ash's website for random things.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8432e'/%3E%3Crect x='8' y='13' width='16' height='6' rx='3' fill='%23ffd9df'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd9df,#3a1420);--ink:light-dark(#3a0d14,#ffe6ea);--red:light-dark(#e8432e,#b92f20);--blue:light-dark(#1746b5,#9dbcff);--line:light-dark(#3a0d1433,#ffe6ea33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);font-weight:500;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,main,footer>div{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding-block:12px}
+nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{text-decoration:underline}nav div{display:flex;gap:24px}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;font-weight:800;margin:clamp(12px,3vw,32px) 0 12px;letter-spacing:-.02em}
+header p{margin:0 0 28px;max-width:46ch}
+.drawer{display:block;width:100%;height:clamp(250px,42vw,500px)}
+main{padding-block:clamp(36px,5vw,64px)}
+h2{font-size:32px;line-height:1.1;margin:0 0 20px}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+button{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#filters[hidden]{display:none}#empty{font-size:20px;margin:0;padding-block:26px;border-top:2px solid var(--line)}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 40px;padding-block:26px;border-top:2px solid var(--line)}
+h3{font-size:24px;line-height:1.2;margin:0}#list p{margin:0 0 6px}#list span{font-size:15px}
+#list a{display:inline-flex;align-items:center;min-height:44px}
+footer{background:#a92a1b;color:#fff}footer>div{padding-block:32px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+footer p{margin:0 auto 0 0}footer a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){#list li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a href="#top">probablyAshh</a><a href="#things">Things</a></nav>
+  <h1 id="top">Ash's junk drawer</h1>
+  <p>A home for random things that don't belong anywhere else.</p>
+</header>
+<svg class="drawer" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An open red drawer holding a printed boat, a small server, a gold star, a roll of tape, a screwdriver and a key">
+  <defs>
+    <linearGradient id="f" x2="0" y2="1"><stop stop-color="#f2553d"/><stop offset="1" stop-color="#d23521"/></linearGradient>
+    <linearGradient id="i" x2="0" y2="1"><stop stop-color="#6d1420"/><stop offset="1" stop-color="#96222a"/></linearGradient>
+    <linearGradient id="m" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9c3d6"/></linearGradient>
+  </defs>
+  <path d="M-900 330H2100V500H-900z" fill="#a92a1b"/>
+  <path d="M190 90H1010L1120 340H80z" fill="#c23422"/>
+  <path d="M212 108H988L1082 340H118z" fill="url(#i)"/>
+  <path d="M212 108H988L1000 138H200z" fill="#4e0c17"/>
+  <!-- screwdriver -->
+  <g transform="translate(330 175) rotate(-58)"><path d="M0 9h110l14-4v18l-14-4H0z" fill="url(#m)"/><rect x="-104" y="-5" width="108" height="38" rx="17" fill="#ffc52e"/><path d="M-90 20H-8v13h-79q-13 0-16-13z" fill="#e39a10"/></g>
+  <!-- server -->
+  <path d="M640 346l186-2 40-30V190z" fill="#3d0912"/>
+  <rect x="600" y="62" width="196" height="284" rx="12" fill="#1746b5"/><path d="M796 74l30 22v238l-30 12z" fill="#0f3185"/>
+  <g fill="#2f66e0"><rect x="618" y="84" width="160" height="52" rx="7"/><rect x="618" y="148" width="160" height="52" rx="7"/><rect x="618" y="212" width="160" height="52" rx="7"/></g>
+  <g fill="#0f3185"><rect x="634" y="104" width="82" height="11" rx="5"/><rect x="634" y="168" width="82" height="11" rx="5"/><rect x="634" y="232" width="82" height="11" rx="5"/></g>
+  <g fill="#ffd9df"><circle cx="755" cy="110" r="7"/><circle cx="755" cy="174" r="7"/><circle cx="755" cy="238" r="7"/></g>
+  <!-- printed boat -->
+  <g transform="translate(345 120)"><path d="M10 122H250Q240 196 206 226H50Q18 186 10 122z" fill="#ff9db0"/><path d="M168 226h38q34-30 44-104h-32q-8 70-50 104z" fill="#e0718a"/><path d="M62 42H170V122H62z" fill="#ffb9c7"/><path d="M146 42h24v80h-24z" fill="#e0718a"/><rect x="82" y="62" width="46" height="38" rx="5" fill="#6d1420"/><path d="M48 26H184V44H48z" fill="#ffd9df"/><path d="M96-12h30v38H96z" fill="#ff9db0"/><path d="M116-12h10v38h-10z" fill="#e0718a"/><path d="M14 142H247M20 162H242M28 182H234" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/></g>
+  <!-- tape -->
+  <ellipse cx="905" cy="278" rx="82" ry="76" fill="#3d0912" opacity=".6"/><circle cx="892" cy="264" r="78" fill="#ffc52e"/><path d="M892 186a78 78 0 0 1 0 156 92 92 0 0 0 0-156z" fill="#e39a10"/><circle cx="892" cy="264" r="46" fill="#fff0cf"/><circle cx="892" cy="264" r="36" fill="#7b1922"/>
+  <!-- star -->
+  <g transform="translate(560 262) rotate(-12)"><path d="M0-72L20-24 72-20 32 14 45 65 0 37-45 65-32 14-72-20-20-24z" fill="#ffd84f"/><path d="M0-72L20-24 72-20 32 14 45 65 0 37z" fill="#eeab1c"/></g>
+  <!-- key -->
+  <g transform="translate(215 285) rotate(-18)"><path d="M28-8H128V28H112V8H98V22H82V8H28z" fill="url(#m)"/><circle r="36" fill="url(#m)"/><circle cx="-6" r="14" fill="#8a1e28"/></g>
+  <!-- drawer front -->
+  <path d="M50 336H1150V500H50z" fill="url(#f)"/><path d="M50 336H1150V350H50z" fill="#ff8069"/>
+  <rect x="478" y="410" width="244" height="48" rx="24" fill="#8f2014"/><rect x="478" y="396" width="244" height="48" rx="24" fill="url(#m)"/><rect x="496" y="404" width="208" height="9" rx="4" fill="#fff"/>
+</svg>
+<main id="things">
+  <h2>What's in here</h2>
+  <div id="filters" role="group" aria-label="Filter by kind"></div>
+  <p id="empty" hidden>Nothing in the drawer yet.</p>
+  <ul id="list"></ul>
+  <noscript>The list needs JavaScript to show.</noscript>
+</main>
+<footer><div><p>Made by Ash, probably.</p></div></footer>
+<script src="things.js"></script>
+<script>
+{
+  const list = document.getElementById("list"), filters = document.getElementById("filters");
+  const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  const show = kind => {
+    list.replaceChildren(...THINGS.filter(t => kind === "Everything" || t.kind === kind).map(t => {
+      const li = document.createElement("li"), left = document.createElement("div"), right = document.createElement("div");
+      left.append(make("h3", t.title), make("span", t.kind));
+      right.append(make("p", t.text));
+      if (t.link) right.append(Object.assign(make("a", t.label || "Open"), { href: t.link }));
+      li.append(left, right);
+      return li;
+    }));
+    for (const b of filters.children) b.setAttribute("aria-pressed", b.textContent === kind);
+  };
+  document.getElementById("empty").hidden = THINGS.length > 0;
+  filters.hidden = !THINGS.length;
+  for (const kind of ["Everything", ...new Set(THINGS.map(t => t.kind))]) {
+    const b = make("button", kind);
+    b.type = "button";
+    b.onclick = () => show(kind);
+    filters.append(b);
+  }
+  show("Everything");
+}
+</script>
+</body>
+</html>

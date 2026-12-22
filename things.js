@@ -7,4 +7,25 @@
 //     label: "Words on the link"    optional
 //   },
 const THINGS = [
+  {
+    title: "AshhMoto",
+    kind: "Watch",
+    text: "My motorbike channel on YouTube.",
+    link: "youtube.html",
+    label: "See the videos"
+  },
+  {
+    title: "Current memes",
+    kind: "Laugh",
+    text: "December 2026's formats, redrawn.",
+    link: "memes.html",
+    label: "Look at the memes"
+  },
+  {
+    title: "Watercolour",
+    kind: "Listen",
+    text: "Pendulum's 2010 single, and where to sing along.",
+    link: "watercolour.html",
+    label: "Go to the song"
+  }
 ];
